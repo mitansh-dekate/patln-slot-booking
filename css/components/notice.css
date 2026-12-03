@@ -1,0 +1,30 @@
+/* NOTICE: warning panel (default) and confirmation panel (.confirm) */
+.notice {
+  position: relative;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) 58px;
+  background: var(--warn-bg);
+  border-radius: var(--radius-panel);
+}
+.notice::before {
+  content: "!";
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--warn-accent);
+  color: #fff;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.notice p { margin: 0; }
+.notice p + p { margin-top: var(--space-1); }
+.notice strong { color: var(--warn-accent); }
+
+.notice.confirm { background: var(--purple-tint); }
+.notice.confirm::before { content: "\2713"; background: var(--purple); }
+.notice.confirm strong { color: var(--purple-dark); }

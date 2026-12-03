@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your slot: PATLN Idea Presentation Competition</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div><img src="img/iet-logo.png" alt="The Institution of Engineering and Technology" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
+    <div class="right"><img src="img/mitwpu-logo.png" alt="MIT World Peace University, Pune" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Book your presentation slot</h1>
+      <p class="lede">The PATLN Idea Presentation Competition is organised by the IET Pune Local Network at MIT World Peace University.</p>
+
+      <dl class="facts">
+        <div><dt>Date</dt><dd id="eventDate"></dd></div>
+        <div><dt>First slot</dt><dd id="startTime">1:30 PM</dd></div>
+        <div><dt>Each slot</dt><dd>12 minutes</dd></div>
+      </dl>
+
+      <p class="how">You present for 5 minutes, then take 5 minutes of questions from the judges. The slot is 12 minutes so the 2-minute wind-up after the 5-minute warning fits in.</p>
+
+      <div class="notice" role="note">
+        <p><strong>Slots are first come, first served.</strong> Each email address can book one slot.</p>
+        <p>A booking cannot be changed on this page. If you need a different slot, contact the organisers.</p>
+      </div>
+
+      <div id="configWarn" class="notice" hidden>
+        <p><strong>Setup incomplete.</strong> Add your Supabase URL and anon key in js/config.js.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="slotsHeading">
+      <div class="section-head">
+        <h2 id="slotsHeading">Pick a time</h2>
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <div id="meter" class="meter" aria-hidden="true"></div>
+      <div id="grid" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <footer>IET Pune Local Network, MIT World Peace University</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg" id="dlgBody"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
