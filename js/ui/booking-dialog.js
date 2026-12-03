@@ -68,7 +68,7 @@ export function showConfirmation(slot, v) {
       el("p", {}, el("strong", { textContent: "Take a screenshot of this confirmation." })),
       el("p", { textContent: "Reach the venue 15 minutes before your slot." })),
     el("dl", { className: "receipt" },
-      ...row("Slot", fmtRange(slot)), ...row("Name", v.name), ...row("Email", v.email), ...row("Idea", v.title)),
+            ...row("Slot", fmtRange(slot)), ...row("Name", v.name), ...row("Phone", v.phone)),
     el("div", { className: "actions" },
       el("button", { type: "button", className: "btn primary", textContent: "Done", onclick: close })));
 }
