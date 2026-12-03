@@ -1,0 +1,18 @@
+/* BUTTONS: pill shaped. Primary uses the requested #5B2BD9. */
+.btn {
+  appearance: none;
+  border: 0;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.btn.primary { background: var(--purple); color: #fff; box-shadow: 0 6px 16px rgba(91, 43, 217, 0.28); }
+.btn.primary:hover { background: var(--purple-dark); }
+.btn.primary:disabled { opacity: 0.6; cursor: wait; box-shadow: none; }
+.btn.ghost { background: var(--purple-tint); color: var(--purple-dark); }
+.btn.ghost:hover { background: var(--purple-soft); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
