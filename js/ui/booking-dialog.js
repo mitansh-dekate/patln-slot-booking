@@ -23,12 +23,9 @@ export function open(slot, onSubmit) {
   const form = el("form", {},
     el("div", { className: "form-grid" },
       field("name", "Full name", "text", { autocomplete: "name", maxLength: 100 }),
-      field("email", "Email address", "email", { autocomplete: "email", maxLength: 150 }, false),
-      field("phone", "Phone number", "tel", {
+      f      field("phone", "Phone number", "tel", {
         autocomplete: "tel", maxLength: 20, pattern: "[0-9+ \\-]{10,20}", title: "Enter a valid phone number",
-      }, false),
-      field("dept", "Department and year", "text", { placeholder: "e.g. Electronics, 2nd year", maxLength: 100 }),
-      field("title", "Title of your idea", "text", { maxLength: 200 })),
+      })),
     el("div", { id: "formError", className: "notice", hidden: true, role: "alert" }),
     el("div", { className: "actions" },
       el("button", { type: "submit", className: "btn primary", id: "submitBtn", textContent: "Book this slot" }),
