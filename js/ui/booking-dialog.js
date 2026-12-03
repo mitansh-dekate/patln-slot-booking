@@ -34,7 +34,7 @@ export function open(slot, onSubmit) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const v = (id) => form.elements[id].value.trim();
-    onSubmit(slot, { name: v("name"), email: v("email"), phone: v("phone"), dept: v("dept"), title: v("title") });
+        onSubmit(slot, { name: v("name"), phone: v("phone") });
   });
 
   body.replaceChildren(
