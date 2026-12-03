@@ -21,10 +21,7 @@ export async function bookSlot(slotId, v) {
   const { data, error } = await client.rpc("book_slot", {
     p_slot_id: slotId,
     p_name: v.name,
-    p_email: v.email,
     p_phone: v.phone,
-    p_dept: v.dept,
-    p_title: v.title,
   });
   if (error || !data) return { ok: false, error: "network" };
   return data;
