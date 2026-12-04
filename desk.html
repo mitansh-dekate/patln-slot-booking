@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registration desk: PATLN</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/desk.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div><img src="img/iet-logo.png" alt="The Institution of Engineering and Technology" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
+    <div class="right"><img src="img/mitwpu-logo.png" alt="MIT World Peace University, Pune" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
+  </header>
+
+  <div id="configWarn" class="notice" hidden style="margin-top:18px">
+    <p><strong>Setup incomplete.</strong> Add your Supabase URL and anon key in js/config.js.</p>
+  </div>
+
+  <!-- Sign in -->
+  <section id="loginView" class="login" hidden>
+    <h1 class="desk-title">Registration desk</h1>
+    <p class="lede">Sign in to mark participants present.</p>
+    <form id="loginForm" class="login-card">
+      <label for="userId">User ID</label>
+      <input id="userId" name="userId" type="text" autocomplete="username" autocapitalize="none" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <div id="loginError" class="notice" hidden role="alert"></div>
+      <div class="actions">
+        <button type="submit" id="loginBtn" class="btn primary">Sign in</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Attendance -->
+  <section id="deskView" hidden>
+    <div class="desk-head">
+      <h1 class="desk-title">Registration desk</h1>
+      <button type="button" id="signOut" class="btn ghost">Sign out</button>
+    </div>
+    <p id="presentCount" class="desk-count" aria-live="polite"></p>
+    <div id="meter" class="meter" aria-hidden="true"></div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search by name or phone" aria-label="Search participants">
+      <div class="tabs" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="pending" aria-pressed="false">Not arrived</button>
+        <button type="button" data-filter="present" aria-pressed="false">Present</button>
+      </div>
+    </div>
+
+    <div id="deskError" class="notice" hidden role="alert"></div>
+    <ul id="roster" class="roster"></ul>
+  </section>
+
+  <footer>IET Pune Local Network, MIT World Peace University</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script type="module" src="js/desk/desk-app.js"></script>
+</body>
+</html>
