@@ -18,3 +18,11 @@ export function fmtTime(t) {
 }
 
 export const fmtRange = (slot) => `${fmtTime(slot.starts_at)} to ${fmtTime(slot.ends_at)}`;
+
+// "ANANYA SHINDE" / "dhruv kumar singh" -> "Ananya Shinde"
+export function properCase(s) {
+  return String(s).toLowerCase().replace(/(^|[\s.'-])([a-z\u00C0-\u024F])/g, (m, p, c) => p + c.toUpperCase());
+}
+
+// "+91 87885 57164" -> "8788557164" (last 10 digits)
+export const phone10 = (p) => String(p).replace(/\D/g, "").slice(-10);
