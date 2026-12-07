@@ -1,0 +1,38 @@
+/* DIALOG: booking form and confirmation receipt */
+dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-dialog);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-dialog);
+  font: inherit;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(3px); }
+dialog[open] { animation: rise 0.22s ease-out; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] { animation: none; }
+}
+
+.dlg { padding: var(--space-5) var(--space-5) var(--space-5); }
+.dlg h3 { margin: 0; font-family: var(--font-display); font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.dlg .when {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--purple);
+  font-size: 1.2rem;
+  font-weight: var(--fw-medium);
+}
+
+.receipt { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-4) 0 0; }
+.receipt dt { font-weight: var(--fw-bold); }
+.receipt dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 520px) {
+  .dlg { padding: var(--space-4); }
+}

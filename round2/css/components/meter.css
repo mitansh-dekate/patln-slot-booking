@@ -1,0 +1,14 @@
+/* METER: one segment per slot; filled purple = booked */
+.meter { display: flex; gap: var(--space-1); margin: 0 0 var(--space-4); }
+.meter i {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--purple-soft);
+  transition: background 0.35s ease;
+}
+.meter i.taken { background: var(--purple); }
+
+@media (prefers-reduced-motion: reduce) {
+  .meter i { transition: none; }
+}
